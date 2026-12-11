@@ -1,0 +1,28 @@
+{
+  "dataset_root": "D:/dataset/crack_segmentation",
+  "source_root": "D:/Projects/crack_segmentation/crack_segmentation_src",
+  "models": {
+    "student": {
+      "label": "学生模型 · MobileNetV3-UNet",
+      "desc": "知识蒸馏得到的轻量模型，1.65M 参数，CPU 推理约 17ms/张",
+      "arch": "student_mobilenetv3_unet",
+      "weights": "D:/Projects/crack_segmentation/crack_segmentation_src/data/hrnet_exp/roadmask_public_studentmobilenetv3unet_2025-09-23-08-31/best.pth.tar",
+      "strip_prefix": "",
+      "output_stride": 4
+    },
+    "teacher": {
+      "label": "教师模型 · DeepLabV3+ (EfficientNet-B0)",
+      "desc": "高精度大模型，14.09M 参数，CPU 推理约 89ms/张",
+      "arch": "seg_deeplabv3plus",
+      "weights": "D:/Projects/crack_segmentation/crack_segmentation_src/data/hrnet_exp/roadmask_public_deeplabv3_efficientnetb0_2025-08-18-19-47/best.pth.tar",
+      "strip_prefix": "model.",
+      "output_stride": 1
+    }
+  },
+  "inference": {
+    "tile_size": 512,
+    "overlap": 128,
+    "threshold": 0.5,
+    "min_area": 0
+  }
+}

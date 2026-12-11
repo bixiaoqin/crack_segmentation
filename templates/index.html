@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>路面裂缝分割演示系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>路面裂缝分割演示系统</h1>
+  <span class="meta" id="hdrMeta">加载中…</span>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" data-tab="single">单图检测</button>
+    <button class="tab" data-tab="eval">数据集评测</button>
+    <button class="tab" data-tab="compare">教师 vs 学生</button>
+  </div>
+
+  <!-- ============ 单图检测 ============ -->
+  <section class="panel active" id="tab-single">
+    <div class="card">
+      <h2>选择模型</h2>
+      <div class="grid2" id="modelCards"></div>
+      <p class="hint" id="modelHint"></p>
+    </div>
+
+    <div class="card">
+      <h2>输入图像</h2>
+      <div class="row" style="margin-bottom:12px">
+        <div class="seg" id="srcSeg">
+          <button class="active" data-src="upload">上传图片</button>
+          <button data-src="dataset">数据集样本</button>
+        </div>
+        <div class="field" id="dsField" style="display:none">
+          <label>数据集 / 划分 / 序号</label>
+          <div class="row" style="gap:8px">
+            <select id="dsName"></select>
+            <select id="dsSplit"></select>
+            <input type="number" id="dsIndex" value="0" min="0" style="min-width:90px">
+          </div>
+        </div>
+      </div>
+
+      <div id="uploadBox">
+        <div class="drop" id="drop">
+          点击选择图片，或把图片拖到这里（jpg / png）
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+        <p class="hint" id="fileName"></p>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <div class="field">
+          <label>分割阈值 <span id="thVal">0.50</span></label>
+          <input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5">
+        </div>
+        <div class="field">
+          <label>去除小连通域（像素，0 = 不去除）</label>
+          <input type="number" id="minArea" value="0" min="0" step="50">
+        </div>
+        <button class="btn" id="btnRun">开始分割</button>
+        <button class="btn ghost" id="btnBoth">两个模型都跑</button>
+      </div>
+      <p class="hint">阈值越高越保守（裂缝更细更少）。原仓库推理脚本用的是 0.8 + 去除 200 像素以下连通域。</p>
+    </div>
+
+    <div class="card" id="resCard" style="display:none">
+      <h2>分割结果</h2>
+      <div class="grid3" id="resImages"></div>
+      <h3>几何量</h3>
+      <div class="grid3" id="resStats"></div>
+      <div id="resEval"></div>
+    </div>
+  </section>
+
+  <!-- ============ 数据集评测 ============ -->
+  <section class="panel" id="tab-eval">
+    <div class="card">
+      <h2>评测设置</h2>
+      <div class="row">
+        <div class="field">
+          <label>模型</label>
+          <select id="evModel"></select>
+        </div>
+        <div class="field">
+          <label>数据集</label>
+          <select id="evDataset"></select>
+        </div>
+        <div class="field">
+          <label>划分</label>
+          <select id="evSplit"></select>
+        </div>
+        <div class="field">
+          <label>抽样张数（0 = 全量）</label>
+          <input type="number" id="evLimit" value="50" min="0">
+        </div>
+        <div class="field">
+          <label>阈值</label>
+          <input type="number" id="evThreshold" value="0.5" min="0.05" max="0.95" step="0.05">
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="evOds" checked> 顺带算 ODS / OIS</label>
+        </div>
+        <button class="btn" id="btnEval">开始评测</button>
+      </div>
+      <p class="hint">ODS/OIS 需要在 0.1~0.95 共 18 个阈值上各跑一遍，会慢不少，CPU 上建议先抽 50 张试。</p>
+    </div>
+
+    <div class="card" id="evalCard" style="display:none">
+      <h2>评测进度 <span class="chip" id="evStatus">运行中</span></h2>
+      <div class="bar"><i id="evBar"></i></div>
+      <p class="hint" id="evMsg"></p>
+      <div id="evResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>数据集清单</h2>
+      <div id="dsTable"></div>
+    </div>
+  </section>
+
+  <!-- ============ 教师 vs 学生 ============ -->
+  <section class="panel" id="tab-compare">
+    <div class="card">
+      <h2>对比设置</h2>
+      <div class="row">
+        <div class="field">
+          <label>数据集</label>
+          <select id="cmpDataset"></select>
+        </div>
+        <div class="field">
+          <label>划分</label>
+          <select id="cmpSplit"></select>
+        </div>
+        <div class="field">
+          <label>抽样张数</label>
+          <input type="number" id="cmpLimit" value="30" min="1">
+        </div>
+        <div class="field">
+          <label>阈值</label>
+          <input type="number" id="cmpThreshold" value="0.5" min="0.05" max="0.95" step="0.05">
+        </div>
+        <button class="btn" id="btnCompare">开始对比</button>
+      </div>
+      <p class="hint">同一批图片分别用教师和学生模型跑，对比精度与 CPU 耗时。</p>
+    </div>
+
+    <div class="card" id="cmpCard" style="display:none">
+      <h2>对比进度 <span class="chip" id="cmpStatus">运行中</span></h2>
+      <div class="bar"><i id="cmpBar"></i></div>
+      <p class="hint" id="cmpMsg"></p>
+      <div id="cmpResult"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

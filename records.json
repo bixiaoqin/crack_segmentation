@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ccddfa85c7",
+    "time": "2026-12-11 16:22:01",
+    "source": "image-105.png",
+    "model": "teacher",
+    "threshold": 0.5,
+    "size": [
+      640,
+      480
+    ],
+    "elapsed_ms": 438.6,
+    "area_ratio": 0.00813,
+    "count": 1,
+    "mean_width_px": 4.64
+  },
+  {
+    "id": "0369ee1145",
+    "time": "2026-12-11 16:22:00",
+    "source": "image-105.png",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      480
+    ],
+    "elapsed_ms": 102.2,
+    "area_ratio": 0.00959,
+    "count": 2,
+    "mean_width_px": 5.13
+  },
+  {
+    "id": "ffcdfaa99b",
+    "time": "2026-12-11 16:20:53",
+    "source": "image-105.png",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      480
+    ],
+    "elapsed_ms": 139.1,
+    "area_ratio": 0.00959,
+    "count": 2,
+    "mean_width_px": 5.13
+  },
+  {
+    "id": "cf91238f0d",
+    "time": "2026-12-11 16:19:16",
+    "source": "2dbb1b81_alternator_SYrKLoR.jpg",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      640
+    ],
+    "elapsed_ms": 107.2,
+    "area_ratio": 0.00317,
+    "count": 11,
+    "mean_width_px": 5.3
+  },
+  {
+    "id": "85bb567d79",
+    "time": "2026-12-11 16:19:06",
+    "source": "2dbb1b81_alternator_SYrKLoR.jpg",
+    "model": "teacher",
+    "threshold": 0.5,
+    "size": [
+      640,
+      640
+    ],
+    "elapsed_ms": 744.4,
+    "area_ratio": 1e-05,
+    "count": 1,
+    "mean_width_px": 2.0
+  },
+  {
+    "id": "9d42fcc637",
+    "time": "2026-12-11 16:19:05",
+    "source": "2dbb1b81_alternator_SYrKLoR.jpg",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      640
+    ],
+    "elapsed_ms": 104.1,
+    "area_ratio": 0.00317,
+    "count": 11,
+    "mean_width_px": 5.3
+  },
+  {
+    "id": "7864644ee6",
+    "time": "2026-12-11 16:18:37",
+    "source": "2dbb1b81_alternator_SYrKLoR.jpg",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      640
+    ],
+    "elapsed_ms": 1926.8,
+    "area_ratio": 0.00317,
+    "count": 11,
+    "mean_width_px": 5.3
+  },
+  {
+    "id": "ff2bd28aac",
+    "time": "2026-12-11 16:03:56",
+    "source": "alternator_SYrKLoR.jpg",
+    "model": "student",
+    "threshold": 0.5,
+    "size": [
+      640,
+      640
+    ],
+    "elapsed_ms": 180.4,
+    "area_ratio": 0.00216,
+    "count": 1,
+    "mean_width_px": 8.2
+  },
+  {
+    "id": "234c238adc",
+    "time": "2026-12-11 16:03:55",
+    "source": "11133.jpg",
+    "model": "teacher",
+    "threshold": 0.5,
+    "size": [
+      544,
+      384
+    ],
+    "elapsed_ms": 376.3,
+    "area_ratio": 0.01338,
+    "count": 1,
+    "mean_width_px": 5.27
+  }
+]
